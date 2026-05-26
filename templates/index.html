@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">{{ app_subtitle }}</p>
+        <h1>{{ app_display_name }}</h1>
+      </div>
+      <div class="runtime">
+        <span class="status-pill {{ 'live' if has_api_key else 'demo' }}">
+          {{ 'OpenRouter ready' if has_api_key else 'Demo mode' }}
+        </span>
+        <span class="model-pill">{{ model }}</span>
+      </div>
+    </header>
+
+    <section class="workspace" aria-labelledby="question-heading">
+      <div class="question-panel">
+        <h2 id="question-heading">Ask a Question</h2>
+        <form method="post" class="question-form" id="question-form">
+          <label for="question">User question</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="5"
+            placeholder="Example: What is prompt engineering?"
+            required>{{ question }}</textarea>
+          <div class="form-actions">
+            <button type="submit" id="submit-button">Compare Responses</button>
+          </div>
+        </form>
+
+        {% if sample_questions %}
+        <div class="sample-strip" aria-label="Sample questions">
+          {% for sample in sample_questions %}
+          <button type="button" class="sample-button" data-question="{{ sample }}">
+            {{ sample }}
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if error_message %}
+        <p class="message error">{{ error_message }}</p>
+        {% endif %}
+
+        {% if status_message %}
+        <p class="message">{{ status_message }} Output saved to sample_output.md.</p>
+        {% endif %}
+
+        {% if api_warning %}
+        <p class="message warning-detail">{{ api_warning }}</p>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if response_items %}
+    <section class="results-band" aria-label="Prompt comparison results">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">User Question</p>
+          <h2>{{ question }}</h2>
+        </div>
+        <p class="observation">
+          The Role + Few-Shot response is usually more clear, structured, and
+          beginner-friendly compared to the normal response.
+        </p>
+      </div>
+
+      <div class="response-grid">
+        {% for item in response_items %}
+        <article class="response-card style-{{ item.index }}">
+          <div class="card-header">
+            <span class="number">{{ item.index }}</span>
+            <div class="card-title">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.explanation }}</p>
+            </div>
+          </div>
+          <pre>{{ item.content }}</pre>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

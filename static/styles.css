@@ -1,0 +1,365 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --surface-strong: #eef3f1;
+  --text: #17211d;
+  --muted: #63706a;
+  --border: #d7dfda;
+  --green: #1f7a5a;
+  --green-strong: #145c44;
+  --blue: #2f67b1;
+  --amber: #9a6a12;
+  --red: #b42318;
+  --shadow: 0 16px 40px rgba(26, 41, 34, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px clamp(18px, 4vw, 56px) 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.runtime {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.status-pill,
+.model-pill {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: var(--surface-strong);
+}
+
+.status-pill.live {
+  border-color: rgba(31, 122, 90, 0.3);
+  color: var(--green-strong);
+  background: #e5f4ee;
+}
+
+.status-pill.demo {
+  border-color: rgba(154, 106, 18, 0.3);
+  color: #73500f;
+  background: #fff4dc;
+}
+
+.model-pill {
+  color: var(--blue);
+  background: #eef5ff;
+}
+
+.workspace {
+  padding: clamp(22px, 4vw, 48px) clamp(18px, 4vw, 56px);
+}
+
+.question-panel {
+  max-width: 980px;
+}
+
+.question-form {
+  margin-top: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(31, 122, 90, 0.14), var(--shadow);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+#submit-button {
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 10px 18px;
+  color: #ffffff;
+  background: var(--green);
+  font-weight: 800;
+}
+
+#submit-button:hover,
+#submit-button:focus-visible {
+  background: var(--green-strong);
+}
+
+#submit-button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.sample-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sample-button {
+  min-height: 36px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.sample-button:hover,
+.sample-button:focus-visible {
+  border-color: var(--green);
+  color: var(--green-strong);
+}
+
+.message {
+  max-width: 980px;
+  margin: 18px 0 0;
+  border-left: 4px solid var(--green);
+  padding: 10px 14px;
+  color: var(--text);
+  background: #eaf5ef;
+}
+
+.message.error {
+  border-color: var(--red);
+  color: var(--red);
+  background: #fff0ee;
+}
+
+.message.warning-detail {
+  border-color: var(--amber);
+  color: #493506;
+  background: #fff7e7;
+}
+
+.results-band {
+  border-top: 1px solid var(--border);
+  padding: clamp(22px, 4vw, 48px) clamp(18px, 4vw, 56px) 56px;
+  background: var(--surface);
+}
+
+.results-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.observation {
+  margin: 0;
+  border-left: 4px solid var(--amber);
+  padding: 10px 14px;
+  color: #493506;
+  background: #fff7e7;
+}
+
+.response-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.response-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-top-width: 5px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(18, 30, 24, 0.06);
+}
+
+.response-card.style-1 {
+  border-top-color: var(--muted);
+}
+
+.response-card.style-2 {
+  border-top-color: var(--blue);
+}
+
+.response-card.style-3 {
+  border-top-color: var(--amber);
+}
+
+.response-card.style-4 {
+  border-top-color: var(--green);
+}
+
+.card-header {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 82px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.number {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--surface);
+  background: var(--text);
+  font-weight: 800;
+}
+
+.card-title {
+  min-width: 0;
+}
+
+.card-title p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+pre {
+  min-height: 360px;
+  max-height: 620px;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 14px;
+  color: #23312c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 1180px) {
+  .response-grid {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .results-header {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .runtime {
+    justify-content: flex-start;
+  }
+
+  .response-grid {
+    grid-template-columns: 1fr;
+  }
+
+  pre {
+    min-height: 220px;
+    max-height: none;
+  }
+}

@@ -1,0 +1,5 @@
+What is prompt engineering?
+Explain cloud computing to a beginner.
+What is the difference between Docker and Kubernetes?
+How does few-shot prompting improve LLM responses?
+What is role prompting?
